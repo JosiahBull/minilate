@@ -16,8 +16,8 @@ if ! grep -q 'nightly' <<< "$(rustup toolchain list)"; then
     exit 1
 fi
 
-if ! cargo semver-checks --help >/dev/null 2>&1; then
-    echo "cargo semver-checks is required but not installed. Please run:"
+if ! cargo +stable semver-checks --help >/dev/null 2>&1; then
+    echo "cargo +stable semver-checks is required but not installed. Please run:"
     echo "  cargo install cargo-semver-checks"
     exit 1
 fi
@@ -79,7 +79,7 @@ if [ "$FIX_MODE" = true ]; then
     find . -name "*.sh" -type f -exec shellcheck {} +
 
     echo -e "\n${GREEN}Running cargo semver checks...${NC}"
-    cargo semver-checks
+    cargo +stable semver-checks
 
     echo -e "\n${GREEN}Code formatting and linting completed successfully!${NC}"
 else
@@ -93,7 +93,7 @@ else
     find . -name "*.sh" -type f -exec shellcheck {} +
 
     echo -e "\n${GREEN}Checking semver compliance with cargo semver...${NC}"
-    cargo semver-checks
+    cargo +stable semver-checks
 
     echo -e "\n${GREEN}Code formatting and linting checks passed successfully!${NC}"
 fi

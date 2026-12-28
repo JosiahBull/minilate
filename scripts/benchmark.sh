@@ -93,7 +93,8 @@ HANDLEBARS_RESULT=$(mktemp)
 MINIJINJA_RESULT=$(mktemp)
 
 # Cleanup on exit
-# shellcheck disable=SC2317
+# Called indirectly by the trap below.
+# shellcheck disable=SC2317,SC2329
 cleanup() {
     rm -f "$MINILATE_RESULT" "$HANDLEBARS_RESULT" "$MINIJINJA_RESULT"
 }

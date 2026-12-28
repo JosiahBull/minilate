@@ -10,7 +10,7 @@ set -o errexit -o nounset -o pipefail
 # Check that the required tools are available
 command -v cargo >/dev/null 2>&1 || { echo >&2 "cargo is required but it's not installed. Aborting."; exit 1; }
 command -v shellcheck >/dev/null 2>&1 || { echo >&2 "shellcheck is required but it's not installed. Aborting."; exit 1; }
-if ! rustup toolchain list | grep -q 'nightly'; then
+if ! grep -q 'nightly' <<< "$(rustup toolchain list)"; then
     echo "Nightly Rust toolchain is required but not installed. Please run:"
     echo "  rustup toolchain install nightly"
     exit 1
@@ -56,7 +56,8 @@ echo -e "${BLUE}         Minilate Linting Script                       ${NC}"
 echo -e "${BLUE}=======================================================${NC}"
 
 # Function to handle errors
-# shellcheck disable=SC2317
+# Called indirectly by the trap below.
+# shellcheck disable=SC2317,SC2329
 handle_error() {
     echo -e "\n${RED}Linting failed!${NC}"
     echo -e "${YELLOW}To automatically fix issues, run with the --fix flag:${NC}"

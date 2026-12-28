@@ -21,9 +21,9 @@
 //! # Example: Defining Context and using the Interface
 //!
 //! ```rust
-//! use minilate::{Context, Variable, VariableTy, MinilateInterface, MinilateEngine, MinilateResult};
+//! use minilate::{Context, Variable, VariableTy, MinilateInterface, MinilateEngine, MinilateError};
 //!
-//! # fn main() -> MinilateResult<()> {
+//! # fn main() -> Result<(), MinilateError> {
 //! // 1. Create a context
 //! let mut ctx = Context::new();
 //! ctx.insert("username", VariableTy::String.with_data("Alice"));

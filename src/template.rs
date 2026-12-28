@@ -29,9 +29,9 @@
 //! ## Example Usage
 //!
 //! ```rust
-//! use minilate::{Template, Context, VariableTy, MinilateEngine, MinilateInterface, MinilateResult};
+//! use minilate::{Template, Context, VariableTy, MinilateEngine, MinilateInterface, MinilateError};
 //!
-//! # fn main() -> MinilateResult<()> {
+//! # fn main() -> Result<(), MinilateError> {
 //! // 1. Create a new template from a string
 //! // The content string is parsed into an AST internally.
 //! let template_content = "Hello, {{ name }}! Your balance is ${{ balance }}.";

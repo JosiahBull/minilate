@@ -31,25 +31,15 @@
 //! ## Example
 //!
 //! ```rust
-//! use minilate::parser::tokenize; // Assuming tokenize is made public or used via a facade
-//! use minilate::ast::AstNode;
-//! use std::borrow::Cow;
+//! use minilate::{Context, MinilateEngine, Template, VariableTy};
 //!
-//! # fn run_example() -> Result<(), minilate::error::ParseError> {
-//! let template_string = "Hello, {{ name }}! {{% if show_details %}}Details here.{{% endif %}}";
-//! let ast_root_result = tokenize(template_string);
-//!
-//! match ast_root_result {
-//!     Ok(AstNode::Root(nodes)) => {
-//!         // `nodes` would contain AstNode::Constant, AstNode::Variable, and AstNode::If
-//!         assert!(nodes.len() > 1);
-//!         println!("Successfully parsed template!");
-//!     }
-//!     Ok_ => panic!("Expected AstNode::Root"), // Should be AstNode::Root
-//!     Err(parse_error) => {
-//!         eprintln!("Failed to parse template: {}", parse_error);
-//!     }
-//! }
+//! # fn main() -> Result<(), minilate::MinilateError> {
+//! let template = Template::new("Hello, {{ name }}! {{% if show_details %}}Details here.{{% endif %}}")?;
+//! let mut context = Context::new();
+//! context.insert("name", VariableTy::String.with_data("Alice"));
+//! context.insert("show_details", VariableTy::Boolean.with_data("true"));
+//! let rendered = template.render(&context, None::<&MinilateEngine>)?;
+//! assert_eq!(rendered, "Hello, Alice! Details here.");
 //! # Ok(())
 //! # }
 //! ```
